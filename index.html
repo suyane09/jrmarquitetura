@@ -201,8 +201,23 @@ dialog>img{margin:auto;max-height:76vh;max-width:100%;border-radius:12px}
 @media(max-width:900px){.feat{grid-template-columns:1fr}.feat figure{max-width:440px}}
 @media(max-width:700px){.gal .e3,.gal .e2{grid-column:span 1}.gal .e2:last-child{grid-column:span 2}}
 
+
+/* Orbit Web: menu fixo, preservando a identidade visual */
+.fixed-site-nav{position:fixed;z-index:19;top:30px;left:50%;right:auto;width:calc(100% - 64px);max-width:1244px;transform:translateX(-50%);color:#fff;background:linear-gradient(135deg,rgba(38,66,85,.58),rgba(30,44,54,.42));transition:background .25s,border-color .25s;box-sizing:border-box}
+.fixed-site-nav.is-scrolled{background:linear-gradient(135deg,rgba(30,29,25,.94),rgba(46,45,40,.87));border-color:rgba(255,255,255,.2)}
+.fixed-site-nav .btn i svg{stroke:#fff}
+.fixed-site-nav .logo{min-width:0}
+html{scroll-padding-top:112px}
+@media(max-width:1050px) and (min-width:901px){.fixed-site-nav .links{gap:14px;margin-right:4px}}
+@media(max-width:700px){.fixed-site-nav{top:16px;width:calc(100% - 32px);gap:8px}.fixed-site-nav .logo{letter-spacing:.12em}.fixed-site-nav .btn{flex-shrink:0}html{scroll-padding-top:94px}}
+@media(max-width:360px){.fixed-site-nav{padding-left:10px;gap:5px}.fixed-site-nav .logo{font-size:10px;letter-spacing:.08em}.fixed-site-nav .logo small{font-size:8px;letter-spacing:.12em}.fixed-site-nav .logo img{width:30px;height:30px}.fixed-site-nav .btn{padding-left:10px}}
 </style>
 <div class="bar" id="bar"></div>
+<nav class="glass fixed-site-nav" aria-label="Menu principal">
+    <a class="logo" href="#inicio"><img src="img/logo.png" alt="" width="42" height="42"><span>JRM<small>Arquitetura</small></span></a>
+    <div class="links"><a href="#sobre">Sobre</a><a href="#atuacao">Atuação</a><a href="#destaque">Destaque</a><a href="#projetos">Projetos</a><a href="#pastas">Pastas</a><a href="#processo">Processo</a></div>
+    <a class="btn wa-link" href="#contato">Orçamento<i><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a>
+  </nav>
 <div class="wrap">
 
 <!-- HERO -->
@@ -216,11 +231,7 @@ dialog>img{margin:auto;max-height:76vh;max-width:100%;border-radius:12px}
     <img class="house" src="img/fg.webp" alt="Casa térrea com muro de pedra aparente, cobertura inclinada e garagem coberta, projeto da JRM Arquitetura" fetchpriority="high">
   </div>
   <div class="shade"></div>
-  <nav class="glass">
-    <a class="logo" href="#inicio"><img src="img/logo.png" alt="" width="42" height="42"><span>JRM<small>Arquitetura</small></span></a>
-    <div class="links"><a href="#sobre">Sobre</a><a href="#atuacao">Atuação</a><a href="#destaque">Destaque</a><a href="#projetos">Projetos</a><a href="#pastas">Pastas</a><a href="#processo">Processo</a></div>
-    <a class="btn wa-link" href="#contato">Orçamento<i><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a>
-  </nav>
+  
   <div class="tag">
     <h1>A realização do seu <em>sonho</em> começa aqui.</h1>
     <p>Arquitetura, interiores e gerenciamento de obra em Palmeira dos Índios, Alagoas.</p>
@@ -386,6 +397,11 @@ dialog>img{margin:auto;max-height:76vh;max-width:100%;border-radius:12px}
 </dialog>
 
 <script>
+const fixedSiteNav = document.querySelector('.fixed-site-nav');
+const syncFixedSiteNav = () => fixedSiteNav.classList.toggle('is-scrolled', window.scrollY > 40);
+window.addEventListener('scroll', syncFixedSiteNav, {passive:true});
+syncFixedSiteNav();
+
 document.documentElement.classList.add('js');
 const WHATS = "5582991803077"; // WhatsApp da JRM (DDI+DDD+número)
 window.WHATS_JRM = WHATS;
